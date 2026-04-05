@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>LBC — شكراً لك! ✅</title>
+
+  <!-- ===== META PIXEL ===== -->
+  <script>
+    !function(f,b,e,v,n,t,s){
+      if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+      n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+      if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+      n.queue=[];t=b.createElement(e);t.async=!0;
+      t.src=v;s=b.getElementsByTagName(e)[0];
+      s.parentNode.insertBefore(t,s)}(window, document,'script',
+      'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', 'YOUR_META_PIXEL_ID');   /* ← نفس الـ Pixel ID */
+    fbq('track', 'PageView');
+    /* Purchase event — يُطلق هنا أيضاً للـ Deduplication مع CAPI */
+    fbq('track', 'Purchase', { currency: 'DZD', value: 0, content_name: 'LBC Product' });
+  </script>
+  <noscript>
+    <img height="1" width="1" style="display:none"
+      src="https://www.facebook.com/tr?id=YOUR_META_PIXEL_ID&ev=Purchase&noscript=1"/>
+  </noscript>
+
+  <!-- ===== TIKTOK PIXEL ===== -->
+  <script>
+    !function (w, d, t) {
+      w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];
+      ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie"];
+      ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};
+      for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);
+      ttq.instance=function(t){for(var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n]);return e};
+      ttq.load=function(e,n){var i="https://analytics.tiktok.com/i18n/pixel/events.js";
+      ttq._i=ttq._i||{};ttq._i[e]=[];ttq._i[e]._u=i;ttq._t=ttq._t||{};ttq._t[e]=+new Date;
+      ttq._o=ttq._o||{};ttq._o[e]=n||{};var o=document.createElement("script");
+      o.type="text/javascript";o.async=!0;o.src=i+"?sdkid="+e+"&lib="+t;
+      var a=document.getElementsByTagName("script")[0];a.parentNode.insertBefore(o,a)};
+      ttq.load('YOUR_TIKTOK_PIXEL_ID');
+      ttq.page();
+      ttq.track('CompletePayment', { content_name: 'LBC Product', currency: 'DZD', value: 0 });
+    }(window, document, 'ttq');
+  </script>
+
+  <style>
+    :root {
+      --primary:   #11224E;
+      --secondary: #F87B1B;
+      --third:     #CBD99B;
+      --light:     #EEEEEE;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+      background: var(--light);
+      color: var(--primary);
+      direction: rtl;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .navbar {
+      background: var(--primary);
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .navbar .logo { height: 50px; object-fit: contain; }
+    .navbar .brand-name { color: var(--secondary); font-size: 1.4rem; font-weight: 800; }
+
+    .thank-container {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 16px;
+    }
+    .thank-card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 40px 32px;
+      text-align: center;
+      max-width: 500px;
+      width: 100%;
+      box-shadow: 0 8px 32px rgba(17,34,78,0.13);
+      border-top: 5px solid var(--secondary);
+    }
+    .check-icon {
+      width: 90px; height: 90px;
+      background: var(--third);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 3rem;
+      margin: 0 auto 20px;
+      animation: popIn .5s ease;
+    }
+    @keyframes popIn {
+      0%   { transform: scale(0); opacity: 0; }
+      70%  { transform: scale(1.15); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .thank-title {
+      font-size: 1.7rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+    .customer-name {
+      color: var(--secondary);
+      font-size: 1.3rem;
+      font-weight: 800;
+      margin-bottom: 16px;
+    }
+    .thank-desc {
+      color: #555;
+      font-size: 1rem;
+      line-height: 1.7;
+      margin-bottom: 24px;
+    }
+    .info-box {
+      background: var(--light);
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 24px;
+      border-right: 4px solid var(--secondary);
+    }
+    .info-box p { font-size: .93rem; color: var(--primary); font-weight: 600; line-height: 1.8; }
+    .btn-home {
+      display: inline-block;
+      background: var(--secondary);
+      color: #fff;
+      text-decoration: none;
+      padding: 13px 32px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 1rem;
+      transition: background .2s;
+    }
+    .btn-home:hover { background: #e06810; }
+
+    .steps {
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 20px 0;
+    }
+    .step {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      font-size: .8rem;
+      color: var(--primary);
+      font-weight: 700;
+      max-width: 90px;
+    }
+    .step .num {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      font-weight: 800;
+    }
+
+    footer {
+      background: var(--primary);
+      color: rgba(255,255,255,.6);
+      text-align: center;
+      padding: 14px;
+      font-size: .82rem;
+    }
+    footer strong { color: var(--secondary); }
+  </style>
+</head>
+<body>
+
+<nav class="navbar">
+  <img src="https://i.imgur.com/bkVL8Bq.png" alt="LBC Logo" class="logo"/>
+  <span class="brand-name">LBC</span>
+</nav>
+
+<div class="thank-container">
+  <div class="thank-card">
+    <div class="check-icon">✅</div>
+    <div class="thank-title">تم استلام طلبك! 🎉</div>
+    <div class="customer-name" id="customerName"></div>
+    <div class="thank-desc">
+      شكراً لك على ثقتك بنا! تم تسجيل طلبك بنجاح وسيتواصل معك فريقنا في أقرب وقت لتأكيد الطلب وترتيب التوصيل.
+    </div>
+
+    <div class="info-box">
+      <p>
+        📦 سيتم التواصل معك خلال <strong>24 ساعة</strong><br/>
+        🚚 التوصيل خلال <strong>3-7 أيام عمل</strong><br/>
+        💳 الدفع عند الاستلام — <strong>لا دفع مسبق</strong>
+      </p>
+    </div>
+
+    <div class="steps">
+      <div class="step"><div class="num">1</div><div>تأكيد الطلب</div></div>
+      <div class="step"><div class="num">2</div><div>التحضير والشحن</div></div>
+      <div class="step"><div class="num">3</div><div>التوصيل لبابك</div></div>
+      <div class="step"><div class="num">4</div><div>الدفع عند الاستلام</div></div>
+    </div>
+
+    <a href="/index.html" class="btn-home">🏠 العودة للصفحة الرئيسية</a>
+  </div>
+</div>
+
+<footer>
+  <strong>LBC</strong> © 2025 — جميع الحقوق محفوظة
+</footer>
+
+<script>
+  // Display customer name from URL parameter
+  const params = new URLSearchParams(window.location.search);
+  const name = params.get('name');
+  if (name) {
+    document.getElementById('customerName').textContent = 'مرحباً، ' + name + ' 👋';
+  }
+</script>
+</body>
+</html>

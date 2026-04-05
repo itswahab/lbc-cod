@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>LBC — اطلب الآن</title>
+
+  <!-- ===== META PIXEL ===== -->
+  <script>
+    !function(f,b,e,v,n,t,s){
+      if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+      n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+      if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+      n.queue=[];t=b.createElement(e);t.async=!0;
+      t.src=v;s=b.getElementsByTagName(e)[0];
+      s.parentNode.insertBefore(t,s)}(window, document,'script',
+      'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', 'YOUR_META_PIXEL_ID');   /* ← ضع Pixel ID هنا */
+    fbq('track', 'PageView');
+  </script>
+  <noscript>
+    <img height="1" width="1" style="display:none"
+      src="https://www.facebook.com/tr?id=YOUR_META_PIXEL_ID&ev=PageView&noscript=1"/>
+  </noscript>
+  <!-- ===== END META PIXEL ===== -->
+
+  <!-- ===== TIKTOK PIXEL ===== -->
+  <script>
+    !function (w, d, t) {
+      w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];
+      ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie"];
+      ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};
+      for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);
+      ttq.instance=function(t){for(var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n]);return e};
+      ttq.load=function(e,n){var i="https://analytics.tiktok.com/i18n/pixel/events.js";
+      ttq._i=ttq._i||{};ttq._i[e]=[];ttq._i[e]._u=i;ttq._t=ttq._t||{};ttq._t[e]=+new Date;
+      ttq._o=ttq._o||{};ttq._o[e]=n||{};var o=document.createElement("script");
+      o.type="text/javascript";o.async=!0;o.src=i+"?sdkid="+e+"&lib="+t;
+      var a=document.getElementsByTagName("script")[0];a.parentNode.insertBefore(o,a)};
+      ttq.load('YOUR_TIKTOK_PIXEL_ID');  /* ← ضع TikTok Pixel ID هنا */
+      ttq.page();
+    }(window, document, 'ttq');
+  </script>
+  <!-- ===== END TIKTOK PIXEL ===== -->
+
+  <style>
+    /* ============ RESET & BASE ============ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --primary:   #11224E;
+      --secondary: #F87B1B;
+      --third:     #CBD99B;
+      --light:     #EEEEEE;
+      --white:     #ffffff;
+      --radius:    12px;
+      --shadow:    0 4px 24px rgba(17,34,78,0.13);
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+      background: var(--light);
+      color: var(--primary);
+      direction: rtl;
+    }
+
+    /* ============ NAVBAR ============ */
+    .navbar {
+      background: var(--primary);
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.18);
+    }
+    .navbar .logo { height: 54px; object-fit: contain; }
+    .navbar .brand-name {
+      color: var(--secondary);
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: 2px;
+    }
+
+    /* ============ HERO CAROUSEL ============ */
+    .carousel-wrapper {
+      background: var(--primary);
+      padding: 18px 0 10px;
+      display: flex;
+      justify-content: center;
+    }
+    .carousel {
+      position: relative;
+      width: 100%;
+      max-width: 480px;   /* 1:1 ratio container */
+      aspect-ratio: 1 / 1;
+      overflow: hidden;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      background: var(--primary);
+    }
+    .carousel-track {
+      display: flex;
+      height: 100%;
+      transition: transform 0.5s ease;
+    }
+    .carousel-slide {
+      min-width: 100%;
+      height: 100%;
+      position: relative;
+    }
+    .carousel-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    /* Placeholder slides (استبدلها بصور المنتج) */
+    .slide-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--white);
+    }
+    .slide-placeholder.s1 { background: linear-gradient(135deg,#11224E,#1a3a7a); }
+    .slide-placeholder.s2 { background: linear-gradient(135deg,#F87B1B,#d4620e); }
+    .slide-placeholder.s3 { background: linear-gradient(135deg,#CBD99B,#a8c06a); }
+    .slide-placeholder .slide-icon { font-size: 4rem; margin-bottom: 12px; }
+
+    .carousel-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(17,34,78,0.7);
+      color: #fff;
+      border: none;
+      width: 38px; height: 38px;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      cursor: pointer;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background .2s;
+    }
+    .carousel-btn:hover { background: var(--secondary); }
+    .carousel-btn.prev { right: 10px; }
+    .carousel-btn.next { left: 10px; }
+
+    .carousel-dots {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 10px;
+      padding-bottom: 10px;
+    }
+    .dot {
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.4);
+      cursor: pointer;
+      transition: background .2s, transform .2s;
+    }
+    .dot.active {
+      background: var(--secondary);
+      transform: scale(1.3);
+    }
+
+    /* ============ MAIN CONTENT ============ */
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* ============ PRODUCT TITLE ============ */
+    .product-header {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 22px 20px 14px;
+      margin: 20px 0 16px;
+      box-shadow: var(--shadow);
+      border-right: 5px solid var(--secondary);
+    }
+    .product-title {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+    .product-subtitle {
+      color: #555;
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+    .price-tag {
+      display: inline-block;
+      background: var(--secondary);
+      color: var(--white);
+      font-size: 1.4rem;
+      font-weight: 800;
+      padding: 6px 20px;
+      border-radius: 30px;
+      margin-top: 12px;
+    }
+
+    /* ============ PRODUCT DESCRIPTION ============ */
+    .product-description {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 22px 20px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+    .section-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--third);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .section-title::before {
+      content: '';
+      display: inline-block;
+      width: 5px; height: 20px;
+      background: var(--secondary);
+      border-radius: 3px;
+    }
+    .desc-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .desc-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.97rem;
+      color: #333;
+      line-height: 1.6;
+    }
+    .desc-list li::before {
+      content: '✔';
+      color: var(--secondary);
+      font-weight: 900;
+      font-size: 1rem;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* ============ FEATURES BADGES ============ */
+    .features-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+      justify-content: center;
+    }
+    .feature-badge {
+      background: var(--third);
+      color: var(--primary);
+      border-radius: 20px;
+      padding: 7px 16px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* ============ ORDER FORM ============ */
+    .order-form-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 24px 20px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+      border-top: 4px solid var(--secondary);
+    }
+    .form-group {
+      margin-bottom: 16px;
+    }
+    .form-group label {
+      display: block;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 6px;
+      font-size: 0.95rem;
+    }
+    .form-group label span { color: var(--secondary); }
+    .form-control {
+      width: 100%;
+      padding: 12px 14px;
+      border: 2px solid #ddd;
+      border-radius: 8px;
+      font-size: 1rem;
+      color: var(--primary);
+      transition: border-color .2s, box-shadow .2s;
+      background: var(--light);
+      font-family: inherit;
+      direction: rtl;
+    }
+    .form-control:focus {
+      outline: none;
+      border-color: var(--secondary);
+      box-shadow: 0 0 0 3px rgba(248,123,27,0.15);
+      background: #fff;
+    }
+    .form-control.error { border-color: #e53e3e; }
+
+    select.form-control { cursor: pointer; }
+
+    /* ============ BUY BUTTON ============ */
+    .btn-buy {
+      width: 100%;
+      background: var(--secondary);
+      color: var(--white);
+      border: none;
+      border-radius: var(--radius);
+      padding: 16px;
+      font-size: 1.2rem;
+      font-weight: 800;
+      cursor: pointer;
+      letter-spacing: 1px;
+      transition: background .2s, transform .1s, box-shadow .2s;
+      box-shadow: 0 4px 16px rgba(248,123,27,0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-family: inherit;
+    }
+    .btn-buy:hover  { background: #e06810; box-shadow: 0 6px 20px rgba(248,123,27,0.4); }
+    .btn-buy:active { transform: scale(0.98); }
+    .btn-buy:disabled {
+      background: #ccc;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+    .btn-buy .spinner {
+      display: none;
+      width: 20px; height: 20px;
+      border: 3px solid rgba(255,255,255,0.3);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin .7s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ============ COD BADGE ============ */
+    .cod-info {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--third);
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin-top: 14px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    /* ============ TRUST BADGES ============ */
+    .trust-row {
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .trust-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.8rem;
+      color: var(--primary);
+      font-weight: 600;
+      text-align: center;
+    }
+    .trust-item .icon { font-size: 1.8rem; }
+
+    /* ============ FIELD ERROR ============ */
+    .field-error {
+      color: #e53e3e;
+      font-size: 0.82rem;
+      margin-top: 4px;
+      display: none;
+    }
+
+    /* ============ TOAST ============ */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: #e53e3e;
+      color: #fff;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      z-index: 9999;
+      transition: transform .35s ease;
+      white-space: nowrap;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+
+    /* ============ FOOTER ============ */
+    .footer {
+      background: var(--primary);
+      color: rgba(255,255,255,0.6);
+      text-align: center;
+      padding: 18px;
+      font-size: 0.82rem;
+    }
+    .footer strong { color: var(--secondary); }
+
+    /* ============ RESPONSIVE ============ */
+    @media (max-width: 500px) {
+      .carousel { max-width: 100vw; border-radius: 0; }
+      .carousel-wrapper { padding: 0; }
+      .product-title { font-size: 1.3rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ====== NAVBAR ====== -->
+<nav class="navbar">
+  <img src="https://i.imgur.com/bkVL8Bq.png" alt="LBC Logo" class="logo"/>
+  <span class="brand-name">LBC</span>
+</nav>
+
+<!-- ====== HERO CAROUSEL (1:1) ====== -->
+<div class="carousel-wrapper">
+  <div style="width:100%;max-width:480px;">
+    <div class="carousel" id="carousel">
+      <div class="carousel-track" id="carouselTrack">
+
+        <!-- الشريحة 1 — استبدل بصورة المنتج الفعلية -->
+        <div class="carousel-slide">
+          <div class="slide-placeholder s1">
+            <div class="slide-icon">🛍️</div>
+            <div>صورة المنتج 1</div>
+            <div style="font-size:.8rem;opacity:.7;margin-top:4px;">استبدل هذا بصورة المنتج</div>
+          </div>
+          <!-- <img src="YOUR_PRODUCT_IMAGE_1.jpg" alt="المنتج 1"> -->
+        </div>
+
+        <!-- الشريحة 2 -->
+        <div class="carousel-slide">
+          <div class="slide-placeholder s2">
+            <div class="slide-icon">📦</div>
+            <div>صورة المنتج 2</div>
+            <div style="font-size:.8rem;opacity:.7;margin-top:4px;">استبدل هذا بصورة المنتج</div>
+          </div>
+          <!-- <img src="YOUR_PRODUCT_IMAGE_2.jpg" alt="المنتج 2"> -->
+        </div>
+
+        <!-- الشريحة 3 -->
+        <div class="carousel-slide">
+          <div class="slide-placeholder s3">
+            <div class="slide-icon">⭐</div>
+            <div style="color:#11224E;">صورة المنتج 3</div>
+            <div style="font-size:.8rem;opacity:.7;margin-top:4px;color:#11224E;">استبدل هذا بصورة المنتج</div>
+          </div>
+          <!-- <img src="YOUR_PRODUCT_IMAGE_3.jpg" alt="المنتج 3"> -->
+        </div>
+
+      </div><!-- /track -->
+
+      <button class="carousel-btn prev" id="prevBtn" aria-label="السابق">&#8250;</button>
+      <button class="carousel-btn next" id="nextBtn" aria-label="التالي">&#8249;</button>
+    </div><!-- /carousel -->
+
+    <div class="carousel-dots" id="carouselDots">
+      <div class="dot active" data-index="0"></div>
+      <div class="dot" data-index="1"></div>
+      <div class="dot" data-index="2"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ====== MAIN CONTENT ====== -->
+<div class="container">
+
+  <!-- Product Header -->
+  <div class="product-header">
+    <div class="product-title">🔥 اسم المنتج هنا</div>
+    <div class="product-subtitle">
+      وصف مختصر وجذاب للمنتج يظهر أسفل العنوان مباشرةً — اكتب هنا جملة تسويقية قوية تشجع العميل على الشراء.
+    </div>
+    <div class="price-tag">💰 السعر: XXX دج — الدفع عند الاستلام</div>
+  </div>
+
+  <!-- Features -->
+  <div class="features-row">
+    <div class="feature-badge">🚚 توصيل لجميع الولايات</div>
+    <div class="feature-badge">💳 الدفع عند الاستلام</div>
+    <div class="feature-badge">🔄 ضمان الاستبدال</div>
+    <div class="feature-badge">⚡ شحن سريع</div>
+  </div>
+
+  <!-- Product Description -->
+  <div class="product-description">
+    <div class="section-title">تفاصيل المنتج</div>
+    <ul class="desc-list">
+      <li>ميزة أولى للمنتج — اكتب هنا وصف مفيد يقنع العميل بالشراء</li>
+      <li>ميزة ثانية للمنتج — جودة عالية ومواد ممتازة</li>
+      <li>ميزة ثالثة للمنتج — مناسب لجميع الأعمار</li>
+      <li>ميزة رابعة للمنتج — سهل الاستخدام والتنظيف</li>
+      <li>ميزة خامسة للمنتج — متوفر بعدة ألوان وأحجام</li>
+      <li>الدفع عند الاستلام — لا حاجة لدفع مسبق</li>
+    </ul>
+  </div>
+
+  <!-- ORDER FORM -->
+  <div class="order-form-card">
+    <div class="section-title">📋 أكمل طلبك الآن</div>
+
+    <form id="orderForm" novalidate>
+
+      <!-- الاسم -->
+      <div class="form-group">
+        <label for="fullName">الاسم الكامل <span>*</span></label>
+        <input
+          type="text"
+          id="fullName"
+          name="fullName"
+          class="form-control"
+          placeholder="مثال: أحمد محمد"
+          autocomplete="name"
+        />
+        <div class="field-error" id="err-name">⚠ الرجاء إدخال اسمك الكامل</div>
+      </div>
+
+      <!-- الهاتف -->
+      <div class="form-group">
+        <label for="phone">رقم الهاتف <span>*</span></label>
+        <input
+          type="tel"
+          id="phone"
+          name="phone"
+          class="form-control"
+          placeholder="05xxxxxxxx"
+          autocomplete="tel"
+          maxlength="15"
+        />
+        <div class="field-error" id="err-phone">⚠ الرجاء إدخال رقم هاتف صحيح</div>
+      </div>
+
+      <!-- الولاية -->
+      <div class="form-group">
+        <label for="city">الولاية <span>*</span></label>
+        <select id="city" name="city" class="form-control">
+          <option value="">— اختر ولايتك —</option>
+          <option>أدرار</option><option>الشلف</option><option>الأغواط</option>
+          <option>أم البواقي</option><option>باتنة</option><option>بجاية</option>
+          <option>بسكرة</option><option>بشار</option><option>البليدة</option>
+          <option>البويرة</option><option>تمنراست</option><option>تبسة</option>
+          <option>تلمسان</option><option>تيارت</option><option>تيزي وزو</option>
+          <option>الجزائر العاصمة</option><option>الجلفة</option><option>جيجل</option>
+          <option>سطيف</option><option>سعيدة</option><option>سكيكدة</option>
+          <option>سيدي بلعباس</option><option>عنابة</option><option>قالمة</option>
+          <option>قسنطينة</option><option>المدية</option><option>مستغانم</option>
+          <option>المسيلة</option><option>معسكر</option><option>ورقلة</option>
+          <option>وهران</option><option>البيض</option><option>إليزي</option>
+          <option>برج بوعريريج</option><option>بومرداس</option><option>الطارف</option>
+          <option>تندوف</option><option>تيسمسيلت</option><option>الوادي</option>
+          <option>خنشلة</option><option>سوق أهراس</option><option>تيبازة</option>
+          <option>ميلة</option><option>عين الدفلى</option><option>النعامة</option>
+          <option>عين تموشنت</option><option>غرداية</option><option>غليزان</option>
+          <option>تيميمون</option><option>برج باجي مختار</option><option>أولاد جلال</option>
+          <option>بني عباس</option><option>عين صالح</option><option>عين قزام</option>
+          <option>توقرت</option><option>جانت</option><option>المغير</option><option>المنيعة</option>
+        </select>
+        <div class="field-error" id="err-city">⚠ الرجاء اختيار الولاية</div>
+      </div>
+
+      <!-- زر الشراء -->
+      <button type="submit" class="btn-buy" id="buyBtn">
+        <span id="btnText">🛒 اطلب الآن — الدفع عند الاستلام</span>
+        <div class="spinner" id="btnSpinner"></div>
+      </button>
+
+      <div class="cod-info">
+        🔒 طلبك آمن 100% — ستتصل بك خدمة التوصيل لتأكيد الطلب
+      </div>
+    </form>
+  </div>
+
+  <!-- Trust Badges -->
+  <div class="trust-row">
+    <div class="trust-item"><div class="icon">🛡️</div><div>شراء آمن</div></div>
+    <div class="trust-item"><div class="icon">🚚</div><div>توصيل سريع</div></div>
+    <div class="trust-item"><div class="icon">💯</div><div>جودة مضمونة</div></div>
+    <div class="trust-item"><div class="icon">📞</div><div>دعم على مدار الساعة</div></div>
+  </div>
+
+</div><!-- /container -->
+
+<!-- Toast -->
+<div class="toast" id="toast">حدث خطأ، يرجى المحاولة مجدداً</div>
+
+<!-- ====== FOOTER ====== -->
+<footer class="footer">
+  <strong>LBC</strong> © 2025 — جميع الحقوق محفوظة
+</footer>
+
+<!-- ============================================================
+     JAVASCRIPT
+     ============================================================ -->
+<script>
+/* ==================== CAROUSEL ==================== */
+(function(){
+  const track  = document.getElementById('carouselTrack');
+  const dots   = document.querySelectorAll('.dot');
+  const total  = dots.length;
+  let   current = 0;
+  let   timer;
+
+  function goTo(idx) {
+    current = (idx + total) % total;
+    track.style.transform = `translateX(${current * 100}%)`;   /* RTL: positive = right */
+    dots.forEach((d,i) => d.classList.toggle('active', i === current));
+  }
+
+  // NOTE: RTL → next slide = positive translateX
+  document.getElementById('nextBtn').addEventListener('click', () => { goTo(current - 1); resetTimer(); });
+  document.getElementById('prevBtn').addEventListener('click', () => { goTo(current + 1); resetTimer(); });
+  dots.forEach(d => d.addEventListener('click', () => { goTo(+d.dataset.index); resetTimer(); }));
+
+  function resetTimer() { clearInterval(timer); timer = setInterval(() => goTo(current - 1), 4000); }
+  resetTimer();
+})();
+
+/* ==================== FORM TRACKING & SUBMISSION ==================== */
+(function(){
+  const form    = document.getElementById('orderForm');
+  const buyBtn  = document.getElementById('buyBtn');
+  const btnText = document.getElementById('btnText');
+  const spinner = document.getElementById('btnSpinner');
+  const toast   = document.getElementById('toast');
+
+  const fields  = {
+    fullName : document.getElementById('fullName'),
+    phone    : document.getElementById('phone'),
+    city     : document.getElementById('city'),
+  };
+
+  /* --- Track field interactions (abandonment / partial fill) --- */
+  let formData = { fullName:'', phone:'', city:'', status:'started', timestamp: new Date().toISOString() };
+
+  Object.keys(fields).forEach(key => {
+    fields[key].addEventListener('input',  () => { formData[key] = fields[key].value; });
+    fields[key].addEventListener('change', () => { formData[key] = fields[key].value; });
+  });
+
+  /* Send abandonment data when user leaves the page */
+  window.addEventListener('beforeunload', () => {
+    if (formData.status === 'started' && (formData.fullName || formData.phone || formData.city)) {
+      formData.status = 'abandoned';
+      const payload = JSON.stringify({ ...formData, type: 'abandonment' });
+      // Use sendBeacon for reliability on page unload
+      navigator.sendBeacon('/.netlify/functions/submit-order', new Blob([payload], {type:'application/json'}));
+    }
+  });
+
+  /* --- Validation --- */
+  function showError(id, show) {
+    const el = document.getElementById('err-' + id);
+    if (el) el.style.display = show ? 'block' : 'none';
+  }
+  function validate() {
+    let ok = true;
+    if (!fields.fullName.value.trim() || fields.fullName.value.trim().length < 3) {
+      fields.fullName.classList.add('error'); showError('name', true); ok = false;
+    } else { fields.fullName.classList.remove('error'); showError('name', false); }
+
+    const ph = fields.phone.value.trim().replace(/\s/g,'');
+    if (!ph || ph.length < 9 || !/^[0-9+]+$/.test(ph)) {
+      fields.phone.classList.add('error'); showError('phone', true); ok = false;
+    } else { fields.phone.classList.remove('error'); showError('phone', false); }
+
+    if (!fields.city.value) {
+      fields.city.classList.add('error'); showError('city', true); ok = false;
+    } else { fields.city.classList.remove('error'); showError('city', false); }
+
+    return ok;
+  }
+
+  /* --- Show Toast --- */
+  function showToast(msg, color = '#e53e3e') {
+    toast.textContent = msg;
+    toast.style.background = color;
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 3500);
+  }
+
+  /* --- Meta Pixel — InitiateCheckout --- */
+  function fireMetaInitiateCheckout(data) {
+    if (typeof fbq !== 'undefined') {
+      fbq('track', 'InitiateCheckout', {
+        content_name: 'LBC Product',
+        currency: 'DZD',
+        num_items: 1,
+        value: 0  /* ضع السعر هنا */
+      });
+    }
+  }
+
+  /* --- TikTok Pixel — InitiateCheckout --- */
+  function fireTikTokInitiateCheckout() {
+    if (typeof ttq !== 'undefined') {
+      ttq.track('InitiateCheckout', { content_name: 'LBC Product', currency: 'DZD', value: 0 });
+    }
+  }
+
+  /* --- SUBMIT --- */
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!validate()) return;
+
+    /* Fire browser-side pixel events immediately */
+    fireMetaInitiateCheckout();
+    fireTikTokInitiateCheckout();
+
+    /* Disable button + show spinner */
+    buyBtn.disabled = true;
+    btnText.style.display = 'none';
+    spinner.style.display = 'block';
+
+    const orderPayload = {
+      fullName  : fields.fullName.value.trim(),
+      phone     : fields.phone.value.trim(),
+      city      : fields.city.value,
+      status    : 'purchase',
+      timestamp : new Date().toISOString(),
+      type      : 'order',
+      eventId   : 'ev_' + Date.now() + '_' + Math.random().toString(36).slice(2,8),
+      userAgent : navigator.userAgent,
+      pageUrl   : window.location.href,
+    };
+
+    try {
+      const res = await fetch('/.netlify/functions/submit-order', {
+        method  : 'POST',
+        headers : { 'Content-Type': 'application/json' },
+        body    : JSON.stringify(orderPayload),
+      });
+
+      const json = await res.json();
+
+      if (res.ok && json.success) {
+        /* Fire Purchase pixel (browser side) */
+        if (typeof fbq !== 'undefined') {
+          fbq('track', 'Purchase', {
+            currency: 'DZD',
+            value: 0,  /* ضع السعر هنا */
+            content_name: 'LBC Product',
+            event_id: orderPayload.eventId
+          });
+        }
+        if (typeof ttq !== 'undefined') {
+          ttq.track('CompletePayment', {
+            content_name: 'LBC Product',
+            currency: 'DZD',
+            value: 0,
+            event_id: orderPayload.eventId
+          });
+        }
+
+        /* Redirect to thank you page */
+        window.location.href = '/thank-you.html?name=' + encodeURIComponent(orderPayload.fullName);
+      } else {
+        throw new Error(json.message || 'Server error');
+      }
+    } catch (err) {
+      console.error(err);
+      showToast('❌ حدث خطأ، يرجى المحاولة مجدداً');
+      buyBtn.disabled = false;
+      btnText.style.display = 'block';
+      spinner.style.display = 'none';
+
+      /* Log failed attempt */
+      fetch('/.netlify/functions/submit-order', {
+        method : 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body   : JSON.stringify({ ...orderPayload, status: 'failed', type: 'order' }),
+      }).catch(() => {});
+    }
+  });
+})();
+</script>
+
+</body>
+</html>
